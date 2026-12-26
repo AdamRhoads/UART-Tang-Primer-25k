@@ -1,14 +1,14 @@
 module baud_gen (
     input wire clk,
     input wire reset,
-    output reg baud
+    output reg baud // 9600 * 16
 ); 
 reg [31:0] counter = 0;
 always@(posedge clk) begin // 50 MHz
     if(reset) begin
         counter <= 0;
         baud <= 0;
-    end else if(counter >=  50_000_000) begin
+    end else if(counter >=  153_846) begin
         counter <= 0;
         baud = ~baud;
     end else begin
