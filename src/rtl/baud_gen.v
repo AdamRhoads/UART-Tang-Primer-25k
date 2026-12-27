@@ -8,11 +8,11 @@ always@(posedge clk) begin // 50 MHz
     if(reset) begin
         counter <= 0;
         baud <= 0;
-    end else if(counter >=  153_846) begin
+    end else if(counter >=  162) begin
         counter <= 0;
-        baud = ~baud;
+        baud <= ~baud;
     end else begin
-        counter = counter + 1;
+        counter <= counter + 1;
     end
 end
 endmodule

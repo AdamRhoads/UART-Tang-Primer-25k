@@ -17,7 +17,8 @@ module top(
     );
     state_tx fsm_tx (
         .clk(baud),
-        .rst(1'b0),
+        .rst(1'b1),
+	.tx_start(1'b1),
         .data(8'd4),
         .tx_out(tx)
     );
