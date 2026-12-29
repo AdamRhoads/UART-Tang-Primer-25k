@@ -10,6 +10,7 @@
         <File path="src/ip/gowin_pll/pll_init.v" type="file.verilog" enable="1"/>
         <File path="src/rtl/baud_gen.v" type="file.verilog" enable="1"/>
         <File path="src/rtl/blink.v" type="file.verilog" enable="1"/>
+        <File path="src/rtl/state_rx.v" type="file.verilog" enable="1"/>
         <File path="src/rtl/state_tx.v" type="file.verilog" enable="1"/>
         <File path="src/rtl/top.v" type="file.verilog" enable="1"/>
         <File path="src/constraints/uart.cst" type="file.cst" enable="1"/>

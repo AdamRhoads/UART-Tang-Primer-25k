@@ -10,7 +10,8 @@ module state_tx (
                      DATA = 2'd2,
                      STOP = 2'd3;
 
-    reg [1:0] state, next_state;
+    reg [1:0] state = IDLE;
+    reg [1:0] next_state;
     reg [3:0] bit_counter = 4'd0;
     reg [3:0] tick_counter = 0;
 

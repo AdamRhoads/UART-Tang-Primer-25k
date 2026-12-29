@@ -3,7 +3,9 @@ module top(
     input wire reset,
     output wire led,
     output wire baud,
-    output wire tx
+    output wire tx,
+    output wire rx_done,
+    output wire rx_data
 );
     wire an_clk;
     blink u_blink (
@@ -18,9 +20,16 @@ module top(
     state_tx fsm_tx (
         .clk(baud),
         .rst(1'b1),
-	.tx_start(1'b1),
-        .data(8'd4),
+        .tx_start(1'b1),
+        .data(8'd6),
         .tx_out(tx)
+    );
+    state_rx fsm_rx (
+        .clk(baud),
+        .rst(1'b1),
+        .rx_in(tx),
+        .done(rx_done),
+        .data(rx_data) 
     );
     Gowin_PLL u_pll (
         .clkin(clk),
